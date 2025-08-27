@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Registration Form</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: white; /* Changed background to white */
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    /* Added main container for two-section layout */
+    .main-container {
+      display: flex;
+      width: 100%;
+      max-width: 1200px;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      min-height: 600px;
+    }
+
+    /* Added left section for logo and description */
+    .left-section {
+      flex: 1;
+      /* Removed gradient background and replaced with solid light gray */
+      background: #f8f9fa;
+      padding: 60px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      /* Changed text color to dark for better contrast on light background */
+      color: #333;
+    }
+
+    .logo {
+      width: 120px;
+      height: 120px;
+      /* Changed logo background to match the theme color */
+      background: #667eea;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      font-weight: bold;
+      /* Changed logo text color to white for contrast */
+      color: white;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .left-section h2 {
+      font-size: 32px;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .left-section p {
+      font-size: 18px;
+      line-height: 1.6;
+      /* Removed opacity and adjusted color for better readability */
+      color: #666;
+      max-width: 300px;
+    }
+
+    /* Modified container for right section */
+    .right-section {
+      flex: 1;
+      padding: 40px;
+      background: white;
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 30px;
+      font-size: 28px;
+      font-weight: 600;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: #555;
+      font-weight: 500;
+      font-size: 14px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="date"] {
+      width: 100%;
+      padding: 12px 15px;
+      border: 2px solid #e1e5e9;
+      border-radius: 8px;
+      font-size: 16px;
+      transition: border-color 0.3s ease;
+      background-color: #fafafa;
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="password"]:focus,
+    input[type="date"]:focus {
+      outline: none;
+      border-color: #667eea;
+      background-color: white;
+    }
+
+    .radio-group {
+      display: flex;
+      gap: 20px;
+      margin-top: 8px;
+    }
+
+    .radio-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    input[type="radio"] {
+      width: 18px;
+      height: 18px;
+      accent-color: #667eea;
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: #667eea;
+    }
+
+    .error {
+      color: #e74c3c;
+      font-size: 13px;
+      margin-top: 5px;
+      display: block;
+      min-height: 18px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      margin-top: 20px;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+    }
+
+    .submit-btn:active {
+      transform: translateY(0);
+    }
+
+    .success-message {
+      background: #d4edda;
+      color: #155724;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 20px;
+      border: 1px solid #c3e6cb;
+      display: none;
+    }
+
+    /* Added responsive design for mobile */
+    @media (max-width: 768px) {
+      .main-container {
+        flex-direction: column;
+        max-width: 500px;
+      }
+      
+      .left-section {
+        padding: 40px 20px;
+      }
+      
+      .left-section h2 {
+        font-size: 24px;
+      }
+      
+      .left-section p {
+        font-size: 16px;
+      }
+      
+      .logo {
+        width: 80px;
+        height: 80px;
+        font-size: 32px;
+      }
+      
+      .right-section {
+        padding: 30px 20px;
+      }
+      
+      h1 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Created main container with two sections -->
+  <div class="main-container">
+    <!-- Added left section with logo and description -->
+    <div class="left-section">
+      <div class="logo">SR</div>
+      <h2>Student Registration</h2>
+      <p>Join our academic community and unlock your potential. Register now to access world-class education and resources.</p>
+    </div>
+
+    <!-- Moved form to right section -->
+    <div class="right-section">
+      <h1>Registration Form</h1>
+      
+      <form id="registrationForm" novalidate>
+        <div class="form-group">
+          <label for="fullname">Full Name *</label>
+          <input type="text" id="fullname" placeholder="Enter your full name">
+          <span class="error" id="nameErr"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address *</label>
+          <input type="email" id="email" placeholder="Enter your KPRIET email">
+          <span class="error" id="emailErr"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone Number *</label>
+          <input type="text" id="phone" placeholder="Enter your phone number">
+          <span class="error" id="phoneErr"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="zip">ZIP Code *</label>
+          <input type="text" id="zip" placeholder="Enter 6-digit ZIP code">
+          <span class="error" id="zipErr"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="dob">Date of Birth *</label>
+          <input type="date" id="dob">
+          <span class="error" id="dobErr"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password *</label>
+          <input type="password" id="password" placeholder="Create a strong password">
+          <span class="error" id="passErr"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="cpassword">Confirm Password *</label>
+          <input type="password" id="cpassword" placeholder="Confirm your password">
+          <span class="error" id="cpassErr"></span>
+        </div>
+
+        <div class="form-group">
+          <label>Gender *</label>
+          <div class="radio-group">
+            <div class="radio-item">
+              <input type="radio" id="male" name="gender" value="Male">
+              <label for="male">Male</label>
+            </div>
+            <div class="radio-item">
+              <input type="radio" id="female" name="gender" value="Female">
+              <label for="female">Female</label>
+            </div>
+          </div>
+          <span class="error" id="genderErr"></span>
+        </div>
+
+        <div class="form-group">
+          <div class="checkbox-group">
+            <input type="checkbox" id="terms">
+            <label for="terms">I agree to the Terms & Conditions *</label>
+          </div>
+          <span class="error" id="termsErr"></span>
+        </div>
+
+        <button type="submit" class="submit-btn">Register Now</button>
+        
+        <div class="success-message" id="successMessage">
+          🎉 Registration successful! Welcome aboard!
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Regex patterns for validation
+    const REGEX_PATTERNS = {
+      name: /^[A-Za-z ]{4,}$/,
+      email: /^[a-zA-Z0-9._%+-]+@kpriet\.ac\.in$/,
+      phone: /^(?:\+91[- ]?)?[6-9]\d{9}$/,
+      zip: /^\d{6}$/,
+      password: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$/
+    };
+
+    // Error messages
+    const ERROR_MESSAGES = {
+      name: "Name must contain only alphabets and be at least 4 characters long",
+      email: "Please use a valid KPRIET email address (@kpriet.ac.in)",
+      phone: "Please enter a valid Indian phone number",
+      zip: "ZIP code must be exactly 6 digits",
+      password: "Password must be at least 8 characters with uppercase, lowercase, number and special character",
+      confirmPassword: "Passwords do not match",
+      dob: "You must be at least 18 years old",
+      gender: "Please select your gender",
+      terms: "You must agree to the Terms & Conditions"
+    };
+
+    // Validation functions
+    function validateName(name) {
+      return REGEX_PATTERNS.name.test(name.trim());
+    }
+
+    function validateEmail(email) {
+      return REGEX_PATTERNS.email.test(email.trim());
+    }
+
+    function validatePhone(phone) {
+      return REGEX_PATTERNS.phone.test(phone.trim());
+    }
+
+    function validateZip(zip) {
+      return REGEX_PATTERNS.zip.test(zip.trim());
+    }
+
+    function validatePassword(password) {
+      return REGEX_PATTERNS.password.test(password);
+    }
+
+    function validateAge(dob) {
+      if (!dob) return false;
+      const birthDate = new Date(dob);
+      const today = new Date();
+      const age = today.getFullYear() - birthDate.getFullYear();
+      const monthDiff = today.getMonth() - birthDate.getMonth();
+      
+      if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+        return age - 1 >= 18;
+      }
+      return age >= 18;
+    }
+
+    function showError(elementId, message) {
+      document.getElementById(elementId).textContent = message;
+    }
+
+    function clearError(elementId) {
+      document.getElementById(elementId).textContent = "";
+    }
+
+    function showSuccess() {
+      document.getElementById('successMessage').style.display = 'block';
+      document.getElementById('registrationForm').reset();
+      
+      // Clear all error messages
+      const errorElements = document.querySelectorAll('.error');
+      errorElements.forEach(element => element.textContent = '');
+      
+      // Hide success message after 5 seconds
+      setTimeout(() => {
+        document.getElementById('successMessage').style.display = 'none';
+      }, 5000);
+    }
+
+    // Real-time validation
+    document.getElementById('fullname').addEventListener('blur', function() {
+      const name = this.value.trim();
+      if (name && !validateName(name)) {
+        showError('nameErr', ERROR_MESSAGES.name);
+      } else {
+        clearError('nameErr');
+      }
+    });
+
+    document.getElementById('email').addEventListener('blur', function() {
+      const email = this.value.trim();
+      if (email && !validateEmail(email)) {
+        showError('emailErr', ERROR_MESSAGES.email);
+      } else {
+        clearError('emailErr');
+      }
+    });
+
+    document.getElementById('phone').addEventListener('blur', function() {
+      const phone = this.value.trim();
+      if (phone && !validatePhone(phone)) {
+        showError('phoneErr', ERROR_MESSAGES.phone);
+      } else {
+        clearError('phoneErr');
+      }
+    });
+
+    document.getElementById('zip').addEventListener('blur', function() {
+      const zip = this.value.trim();
+      if (zip && !validateZip(zip)) {
+        showError('zipErr', ERROR_MESSAGES.zip);
+      } else {
+        clearError('zipErr');
+      }
+    });
+
+    document.getElementById('password').addEventListener('blur', function() {
+      const password = this.value;
+      if (password && !validatePassword(password)) {
+        showError('passErr', ERROR_MESSAGES.password);
+      } else {
+        clearError('passErr');
+      }
+    });
+
+    document.getElementById('cpassword').addEventListener('blur', function() {
+      const password = document.getElementById('password').value;
+      const confirmPassword = this.value;
+      if (confirmPassword && password !== confirmPassword) {
+        showError('cpassErr', ERROR_MESSAGES.confirmPassword);
+      } else {
+        clearError('cpassErr');
+      }
+    });
+
+    // Form submission
+    document.getElementById('registrationForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      let isValid = true;
+
+      // Get form values
+      const fullname = document.getElementById('fullname').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const zip = document.getElementById('zip').value.trim();
+      const dob = document.getElementById('dob').value;
+      const password = document.getElementById('password').value;
+      const confirmPassword = document.getElementById('cpassword').value;
+      const gender = document.querySelector('input[name="gender"]:checked');
+      const terms = document.getElementById('terms').checked;
+
+      // Validate full name
+      if (!fullname) {
+        showError('nameErr', 'Full name is required');
+        isValid = false;
+      } else if (!validateName(fullname)) {
+        showError('nameErr', ERROR_MESSAGES.name);
+        isValid = false;
+      } else {
+        clearError('nameErr');
+      }
+
+      // Validate email
+      if (!email) {
+        showError('emailErr', 'Email is required');
+        isValid = false;
+      } else if (!validateEmail(email)) {
+        showError('emailErr', ERROR_MESSAGES.email);
+        isValid = false;
+      } else {
+        clearError('emailErr');
+      }
+
+      // Validate phone
+      if (!phone) {
+        showError('phoneErr', 'Phone number is required');
+        isValid = false;
+      } else if (!validatePhone(phone)) {
+        showError('phoneErr', ERROR_MESSAGES.phone);
+        isValid = false;
+      } else {
+        clearError('phoneErr');
+      }
+
+      // Validate ZIP
+      if (!zip) {
+        showError('zipErr', 'ZIP code is required');
+        isValid = false;
+      } else if (!validateZip(zip)) {
+        showError('zipErr', ERROR_MESSAGES.zip);
+        isValid = false;
+      } else {
+        clearError('zipErr');
+      }
+
+      // Validate date of birth
+      if (!dob) {
+        showError('dobErr', 'Date of birth is required');
+        isValid = false;
+      } else if (!validateAge(dob)) {
+        showError('dobErr', ERROR_MESSAGES.dob);
+        isValid = false;
+      } else {
+        clearError('dobErr');
+      }
+
+      // Validate password
+      if (!password) {
+        showError('passErr', 'Password is required');
+        isValid = false;
+      } else if (!validatePassword(password)) {
+        showError('passErr', ERROR_MESSAGES.password);
+        isValid = false;
+      } else {
+        clearError('passErr');
+      }
+
+      // Validate confirm password
+      if (!confirmPassword) {
+        showError('cpassErr', 'Please confirm your password');
+        isValid = false;
+      } else if (password !== confirmPassword) {
+        showError('cpassErr', ERROR_MESSAGES.confirmPassword);
+        isValid = false;
+      } else {
+        clearError('cpassErr');
+      }
+
+      // Validate gender
+      if (!gender) {
+        showError('genderErr', ERROR_MESSAGES.gender);
+        isValid = false;
+      } else {
+        clearError('genderErr');
+      }
+
+      // Validate terms
+      if (!terms) {
+        showError('termsErr', ERROR_MESSAGES.terms);
+        isValid = false;
+      } else {
+        clearError('termsErr');
+      }
+
+      // If all validations pass
+      if (isValid) {
+        showSuccess();
+        console.log('Form submitted successfully with data:', {
+          fullname,
+          email,
+          phone,
+          zip,
+          dob,
+          gender: gender.value,
+          termsAccepted: terms
+        });
+      }
+    });
+  </script>
+</body>
+</html>
